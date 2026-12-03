@@ -146,6 +146,20 @@ button {
   height: 34px;
 }
 
+.brand-logo-img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 8px;
+  mix-blend-mode: multiply;
+}
+
+.footer-logo-img {
+  mix-blend-mode: normal;
+  background: #ffffff;
+  padding: 2px;
+}
+
 .brand-text {
   display: flex;
   flex-direction: column;

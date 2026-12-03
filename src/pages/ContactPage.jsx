@@ -34,7 +34,7 @@ export default function ContactPage({ onShowToast }) {
             <h2>Kathmandu Office</h2>
             <p><strong>Address:</strong> Thamel Marg, Ward 26, Kathmandu 44600, Nepal</p>
             <p><strong>Phone:</strong> <a href="tel:+97714791234">+977 1-4791234</a></p>
-            <p><strong>Email:</strong> <a href="mailto:info@himalayatravel.com.np">info@himalayatravel.com.np</a></p>
+            <p><strong>Email:</strong> <a href="mailto:info@shailungholidays.com.np">info@shailungholidays.com.np</a></p>
             <p><strong>Hours:</strong> Sun – Fri, 9:00 AM – 6:30 PM NPT (24/7 Emergency Support)</p>
             <a href="https://wa.me/97714791234" target="_blank" rel="noopener noreferrer" className="whatsapp-pill" style={{ marginTop: 12 }}>
               Chat on WhatsApp

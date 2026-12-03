@@ -7,20 +7,18 @@ export default function Navbar({ onOpenEnquiry }) {
   return (
     <header className="site-header" id="top">
       <div className="container header-inner">
-        <Link to="/" className="brand" aria-label="HimalayaTravel Home">
-          <svg className="brand-logo" viewBox="0 0 64 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M4 34L19 11L29 25L37 15L52 34H4Z" fill="#0F294A" />
-            <path d="M19 11L23 18L19 20L15 17L19 11Z" fill="#FFFFFF" opacity="0.9" />
-            <path d="M37 15L41 21L37 23L33 20L37 15Z" fill="#FFFFFF" opacity="0.9" />
-            <path d="M6 34C18 24 34 14 54 11" stroke="#E05618" strokeWidth="2.6" strokeLinecap="round" />
-            <path d="M56.5 6.5L50 10.5L53 11.5L52 14.5L54.5 12L57.5 13L59 7.5L56.5 6.5Z" fill="#E05618" />
-          </svg>
+        <Link to="/" className="brand" aria-label="Shailung Holidays Home">
+          <img
+            src="/assets/images/shailung-logo.jpg"
+            alt="Shailung Holidays Logo"
+            className="brand-logo-img"
+          />
           <div className="brand-text">
             <span className="brand-name">
-              <span className="navy">Himalaya</span>
-              <span className="orange">Travel</span>
+              <span className="navy">Shailung</span>{' '}
+              <span className="orange">Holidays</span>
             </span>
-            <span className="brand-tagline">Tours &amp; Travels</span>
+            <span className="brand-tagline">Tours &amp; Travels Pvt. Ltd.</span>
           </div>
         </Link>
 

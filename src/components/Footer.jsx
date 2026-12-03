@@ -6,14 +6,14 @@ export default function Footer() {
       <div className="container footer-grid">
         <div className="footer-brand">
           <Link to="/" className="brand">
-            <svg className="brand-logo" viewBox="0 0 64 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M4 34L19 11L29 25L37 15L52 34H4Z" fill="#FFFFFF" />
-              <path d="M6 34C18 24 34 14 54 11" stroke="#E05618" strokeWidth="2.6" strokeLinecap="round" />
-              <path d="M56.5 6.5L50 10.5L53 11.5L52 14.5L54.5 12L57.5 13L59 7.5L56.5 6.5Z" fill="#E05618" />
-            </svg>
+            <img
+              src="/assets/images/shailung-logo.jpg"
+              alt="Shailung Holidays Logo"
+              className="brand-logo-img footer-logo-img"
+            />
             <div className="brand-text">
-              <span className="brand-name"><span className="white">Himalaya</span><span className="orange">Travel</span></span>
-              <span className="brand-tagline light">Tours &amp; Travels</span>
+              <span className="brand-name"><span className="white">Shailung</span> <span className="orange">Holidays</span></span>
+              <span className="brand-tagline light">Tours &amp; Travels Pvt. Ltd.</span>
             </div>
           </Link>
           <p className="footer-desc">
@@ -43,12 +43,12 @@ export default function Footer() {
           <ul className="footer-contact">
             <li>Thamel, Kathmandu, Nepal</li>
             <li><a href="tel:+97714791234">+977 1-4791234</a></li>
-            <li><a href="mailto:info@himalayatravel.com.np">info@himalayatravel.com.np</a></li>
+            <li><a href="mailto:info@shailungholidays.com.np">info@shailungholidays.com.np</a></li>
           </ul>
         </div>
       </div>
       <div className="container footer-bottom">
-        <p>&copy; 2026 HimalayaTravel Tours &amp; Travels. All rights reserved.</p>
+        <p>&copy; 2026 Shailung Holidays Tours &amp; Travels Pvt. Ltd. All rights reserved.</p>
       </div>
     </footer>
   );

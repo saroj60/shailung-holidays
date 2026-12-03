@@ -78,7 +78,7 @@ export function VideoModal({ isOpen, onClose, onPlanTrip }) {
     <div className="modal-backdrop open" role="dialog" aria-modal="true" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className="modal-card video-modal-card">
         <button type="button" className="modal-close" aria-label="Close video" onClick={onClose}>&times;</button>
-        <h3 className="video-title">Experience the Himalayas with HimalayaTravel</h3>
+        <h3 className="video-title">Experience the Himalayas with Shailung Holidays</h3>
         <div className="video-frame">
           <img src="/assets/images/hero-himalaya.jpg" alt="Himalayan Trekking Highlights" />
           <div className="video-caption">
