@@ -1,7 +1,36 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PACKAGES_LIST } from '../data/packages';
+import { DESTINATIONS } from '../data/destinations';
+import { FEATURED_GUIDE, TRAVEL_GUIDES } from '../data/guides';
 import TourCard from '../components/TourCard';
+
+const TRAVELER_STORIES = [
+  {
+    name: 'Elena Meier',
+    country: 'Switzerland',
+    tour: 'Everest Base Camp Trek',
+    quote:
+      '"Our Sherpa guide Pemba adjusted our acclimatization pace perfectly. Reaching Kala Patthar at sunrise felt safe, calm, and unforgettable."',
+    avatar: '/assets/images/hero-himalaya.jpg'
+  },
+  {
+    name: 'Liam Carter',
+    country: 'Australia',
+    tour: 'Kathmandu–Pokhara–Chitwan Tour',
+    quote:
+      '"Traveling with two kids across Kathmandu, Pokhara, and Chitwan was effortless. Every hotel, domestic flight, and safari guide ran like clockwork."',
+    avatar: '/assets/images/tour-pokhara.jpg'
+  },
+  {
+    name: 'Yuki Tanaka',
+    country: 'Japan',
+    tour: 'Mustang Adventure Tour',
+    quote:
+      '"From Upper Mustang\'s red cliffs to our private cultural walks in Patan, the itinerary balanced adventure and comfort with genuine local warmth."',
+    avatar: '/assets/images/tour-kathmandu.jpg'
+  }
+];
 
 const TAB_CONFIG = {
   tours: { destLabel: 'Destination', dateLabel: 'Travel Date', travellerLabel: 'Travellers', submit: 'Search Tours' },
@@ -17,6 +46,7 @@ export default function HomePage({ savedSlugs, onToggleSave, onOpenEnquiry, onOp
   const [travellers, setTravellers] = useState('2 Adults');
   const [showingAll, setShowingAll] = useState(false);
   const [filteredDest, setFilteredDest] = useState('all');
+  const [activeGuide, setActiveGuide] = useState(null);
 
   const cfg = TAB_CONFIG[activeTab];
 
@@ -197,6 +227,43 @@ export default function HomePage({ savedSlugs, onToggleSave, onOpenEnquiry, onOp
         </div>
       </section>
 
+      {/* Featured Destinations */}
+      <section className="featured-dest-section" id="featured-destinations">
+        <div className="container">
+          <div className="section-header">
+            <div>
+              <div className="section-eyebrow">
+                <span className="eyebrow-line" />
+                <span>FEATURED DESTINATIONS</span>
+              </div>
+              <h2 className="section-title">Explore Top Destinations</h2>
+            </div>
+            <Link to="/destinations" className="view-all-link">
+              <span className="view-all-desktop">View All Destinations</span>
+              <span className="view-all-mobile">View All</span>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 10h12M11 5l5 5-5 5" /></svg>
+            </Link>
+          </div>
+
+          <div className="featured-dest-grid">
+            {DESTINATIONS.map((dest) => (
+              <Link key={dest.slug} to={`/package/${dest.slug}`} className="featured-dest-card">
+                <img src={dest.img} alt={dest.title} loading="lazy" />
+                <div className="featured-dest-overlay" />
+                <div className="featured-dest-content">
+                  <span className="featured-dest-tag">{dest.tag}</span>
+                  <h3 className="featured-dest-title">{dest.title}</h3>
+                  <span className="featured-dest-cta">
+                    {dest.cta}
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 10h12M11 5l5 5-5 5" /></svg>
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Most Loved Tour Packages */}
       <section className="tours-section" id="tours">
         <div className="container">
@@ -242,6 +309,110 @@ export default function HomePage({ savedSlugs, onToggleSave, onOpenEnquiry, onOp
         </div>
       </section>
 
+      {/* Nepal Travel Inspiration */}
+      <section className="inspiration-section" id="travel-inspiration">
+        <div className="container">
+          <div className="inspiration-header">
+            <div>
+              <h2 className="inspiration-title">Nepal Travel Inspiration</h2>
+              <p className="inspiration-subtitle">
+                Field notes, seasonal trekking calendars, and insider guides written by our Kathmandu expedition team.
+              </p>
+            </div>
+            <Link to="/destinations" className="inspiration-all-link">
+              <span>Read All Guides</span>
+              <span aria-hidden="true">&rarr;</span>
+            </Link>
+          </div>
+
+          <div className="inspiration-grid">
+            <article
+              className="inspiration-featured-card"
+              onClick={() => setActiveGuide(FEATURED_GUIDE)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && setActiveGuide(FEATURED_GUIDE)}
+            >
+              <div className="inspiration-featured-media">
+                <img src={FEATURED_GUIDE.img} alt={FEATURED_GUIDE.title} loading="lazy" />
+              </div>
+              <div className="inspiration-featured-body">
+                <span className="inspiration-meta">
+                  {FEATURED_GUIDE.category} &bull; {FEATURED_GUIDE.readTime}
+                </span>
+                <h3>{FEATURED_GUIDE.title}</h3>
+                <p>{FEATURED_GUIDE.excerpt}</p>
+                <span className="inspiration-read-more">
+                  Read Story <span aria-hidden="true">&rarr;</span>
+                </span>
+              </div>
+            </article>
+
+            <div className="inspiration-list">
+              {TRAVEL_GUIDES.map((guide) => (
+                <article
+                  key={guide.id}
+                  className="inspiration-list-card"
+                  onClick={() => setActiveGuide(guide)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && setActiveGuide(guide)}
+                >
+                  <div className="inspiration-list-content">
+                    <span className="inspiration-meta">
+                      {guide.category} &bull; {guide.readTime}
+                    </span>
+                    <h3>{guide.title}</h3>
+                    <p>{guide.excerpt}</p>
+                  </div>
+                  <span className="inspiration-arrow" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M4 10h12M11 5l5 5-5 5" />
+                    </svg>
+                  </span>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Stories From Our Travelers */}
+      <section className="testimonials-section" id="traveler-stories">
+        <div className="container">
+          <div className="testimonials-header">
+            <h2 className="testimonials-title">Stories From Our Travelers</h2>
+            <p className="testimonials-subtitle">
+              Verified reviews from guests who trekked, explored, and traveled across Nepal and beyond with us.
+            </p>
+          </div>
+
+          <div className="testimonials-grid">
+            {TRAVELER_STORIES.map((story) => (
+              <article key={story.name} className="testimonial-card">
+                <div className="testimonial-stars" aria-label="5 out of 5 stars">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <svg key={i} viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 0 0 .95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.367 2.447a1 1 0 0 0-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.367-2.447a1 1 0 0 0-1.175 0l-3.367 2.447c-.784.57-1.838-.197-1.539-1.118l1.286-3.957a1 1 0 0 0-.364-1.118L2.063 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 0 0 .95-.69l1.286-3.957z" />
+                    </svg>
+                  ))}
+                </div>
+                <p className="testimonial-quote">{story.quote}</p>
+                <div className="testimonial-author">
+                  <img src={story.avatar} alt={story.name} className="testimonial-avatar" loading="lazy" />
+                  <div>
+                    <div className="testimonial-name">
+                      {story.name} &bull; {story.country}
+                    </div>
+                    <div className="testimonial-tour">{story.tour}</div>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* CTA Banner */}
       <section className="cta-section" id="contact-cta">
         <div className="container">
@@ -267,6 +438,52 @@ export default function HomePage({ savedSlugs, onToggleSave, onOpenEnquiry, onOp
           </div>
         </div>
       </section>
+
+      {activeGuide && (
+        <div
+          className="modal-backdrop open"
+          role="dialog"
+          aria-modal="true"
+          onClick={(e) => e.target === e.currentTarget && setActiveGuide(null)}
+        >
+          <div className="modal-card guide-modal-card">
+            <button type="button" className="modal-close" aria-label="Close guide" onClick={() => setActiveGuide(null)}>
+              &times;
+            </button>
+            <div className="modal-header">
+              <span className="modal-eyebrow">
+                {activeGuide.category} &bull; {activeGuide.readTime}
+              </span>
+              <h3>{activeGuide.title}</h3>
+            </div>
+            <div className="guide-modal-body">
+              {activeGuide.body.map((para, idx) => (
+                <p key={idx}>{para}</p>
+              ))}
+            </div>
+            <div className="guide-modal-actions">
+              <Link
+                to={`/package/${activeGuide.relatedSlug}`}
+                className="btn btn-orange btn-pill"
+                onClick={() => setActiveGuide(null)}
+              >
+                Explore Related Package &rarr;
+              </Link>
+              <button
+                type="button"
+                className="btn btn-outline btn-pill"
+                onClick={() => {
+                  const title = activeGuide.title;
+                  setActiveGuide(null);
+                  onOpenEnquiry('Custom Itinerary', `Travel Guide Enquiry: ${title}`);
+                }}
+              >
+                Ask Our Experts
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }
